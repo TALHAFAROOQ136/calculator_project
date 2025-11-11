@@ -1,55 +1,67 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+Version change: 1.1.0 -> 1.1.1
+List of modified principles:
+  - Object Oriented Programming Principles (clarified from OOP)
+Added sections: None
+Removed sections: None
+Templates requiring updates:
+  - .specify/templates/plan-template.md: ⚠ pending
+  - .specify/templates/spec-template.md: ⚠ pending
+  - .specify/templates/tasks-template.md: ⚠ pending
+  - .specify/commands/*.toml: ⚠ pending
+  - README.md: ⚠ pending
+Follow-up TODOs: None
+-->
+# Calculator Project Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Test-Driven Development (TDD)
+All new features and bug fixes must be developed using a Test-Driven Development (TDD) approach. Tests must be written before implementation, approved by the team, and must fail before code is written to make them pass. The Red-Green-Refactor cycle is strictly enforced.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Strong Typing and Modern Python
+All Python code must use Python 3.12 or newer. Type hints must be used comprehensively across the codebase to improve readability, maintainability, and catch errors early. The UV package manager is the standard for dependency management.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Code Readability and Maintainability
+Code must be clean, well-structured, and easy to understand. Emphasis is placed on clarity over cleverness, ensuring that future developers can quickly grasp the intent and logic of the code. Adherence to established style guides is mandatory, including:
+- All functions must include type hints on parameters and return types (e.g., `def add(a: float, b: float) -> float:`).
+- All functions must include docstrings explaining their purpose (e.g., `"""Add two numbers and return the sum."""`).
+- Follow PEP 8 naming conventions, specifically `lowercase_with_underscores` for functions.
+- Lines must be kept under 100 characters for improved readability.
+- Avoid "magic numbers"; use clearly named constants instead (e.g., `if x > MAX_POWER_EXPONENT:` instead of `if x > 10:`).
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Architectural Decision Records (ADRs)
+Significant architectural decisions, including technology choices, design patterns, and major changes to system structure, must be documented using Architectural Decision Records (ADRs). ADRs provide context, rationale, and consequences for key decisions.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Object Oriented Programming Principles
+Development must adhere to essential Object Oriented Programming principles, including SOLID (Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion), DRY (Don't Repeat Yourself), and KISS (Keep It Simple, Stupid) to promote robust, scalable, and maintainable code.
 
-### [PRINCIPLE_6_NAME]
+### Version Control with Git
+All project files, including source code, documentation, and configuration, must be managed under Git version control. Regular commits with clear, concise messages are required. The main branch must always be in a deployable state.
 
+## Technical Stack
 
-[PRINCIPLE__DESCRIPTION]
+The project utilizes the following technical stack:
+- **Language:** Python 3.12+
+- **Package Manager:** UV
+- **Testing Framework:** pytest
+- **Version Control:** Git (all project files)
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Quality Requirements
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+The following quality gates and requirements must be met:
+- **Test Coverage:** All tests must pass, and code coverage must be at least 80%.
+- **Data Structures:** dataclasses must be used for defining data structures to ensure clarity and type safety.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This Constitution serves as the foundational document for project development.
+- **Amendment Procedure:** Amendments to this Constitution require a consensus among core contributors and must be documented with an updated version number and amendment date.
+- **Versioning Policy:** The Constitution version follows Semantic Versioning (MAJOR.MINOR.PATCH).
+    - MAJOR: Backward incompatible governance/principle removals or redefinitions.
+    - MINOR: New principle/section added or materially expanded guidance.
+    - PATCH: Clarifications, wording, typo fixes, non-semantic refinements.
+- **Compliance Review:** All code reviews and project milestones must include a check for compliance with the principles and requirements outlined in this Constitution.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.1.1 | **Ratified**: 2025-11-11 | **Last Amended**: 2025-11-11
